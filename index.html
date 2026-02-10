@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>SORRY 😭😭</title>
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: black;
+    color: red;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  #tap {
+    position: fixed;
+    inset: 0;
+    background: black;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    z-index: 999;
+  }
+
+  #container {
+    height: 100vh;
+    overflow-y: auto;
+    padding: 20px;
+    font-size: 32px;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .shake {
+    animation: shake 0.15s infinite;
+  }
+
+  @keyframes shake {
+    0% { transform: translate(0); }
+    25% { transform: translate(8px, 8px); }
+    50% { transform: translate(-8px, -8px); }
+    75% { transform: translate(8px, -8px); }
+    100% { transform: translate(0); }
+  }
+</style>
+</head>
+
+<body>
+
+<div id="tap">👉 Tap to Continue</div>
+<div id="container"></div>
+
+<audio id="audio" loop>
+  <source src="https://www.soundjay.com/human/sorry-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const tap = document.getElementById("tap");
+  const container = document.getElementById("container");
+  const audio = document.getElementById("audio");
+
+  tap.addEventListener("click", () => {
+    tap.style.display = "none";
+
+    // Fullscreen
+    if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen();
+    }
+
+    // Sound
+    audio.play().catch(()=>{});
+
+    // Screen shake
+    document.body.classList.add("shake");
+
+    // Back button TRAP
+    history.pushState(null, "", location.href);
+    window.onpopstate = function () {
+      history.pushState(null, "", location.href);
+      spamHard();
+    };
+
+    // 🔥 SPEED 10× (20ms)
+    setInterval(spamHard, 20);
+  });
+
+  function spamHard() {
+    // batch append = extra lag 💀
+    let chunk = "";
+    for (let i = 0; i < 5; i++) {
+      chunk += "SORRY 😭😭 ";
+    }
+    container.innerHTML += chunk + "<br>";
+    container.scrollTop = container.scrollHeight;
+
+    // Vibration spam
+    if (navigator.vibrate) {
+      navigator.vibrate(100);
+    }
+  }
+</script>
+
+</body>
+</html>
